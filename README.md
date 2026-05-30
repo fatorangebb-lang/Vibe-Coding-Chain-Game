@@ -162,7 +162,27 @@ Open `src/data/contributors.json` and append your record at the end of the array
 
 ---
 
+## ⚠️ Handling Concurrent Steps & Merge Conflicts
+
+Since this is a chronological chain game, **multiple developers might be coding their features at the same time** based on the same parent step (e.g., two developers working on Step #3 simultaneously). 
+
+If another developer's PR gets merged before yours, your PR will show a **Merge Conflict** because your local ID in `contributors.json` or entries in `src/main.js` clash. 
+
+Don't worry! Here is how you can resolve it in 3 simple steps:
+
+1. **Sync Your Fork**:
+   Go to your fork's GitHub repository page and click **"Sync Fork"** -> **"Update Branch"** (or run `git pull origin main --rebase` locally in your terminal).
+2. **Shift Your Step ID & Resolve Conflicts**:
+   - Open `src/data/contributors.json`. You will see the new contributor's entry has taken your original ID.
+   - Simply change your entry's `"id"` to the next available chronological integer (e.g. shift from `3` to `4`).
+   - If there are conflicts in `src/main.js` or `index.html`, ensure both your module and the newly merged module are registered in the list so both features coexist beautifully!
+3. **Commit & Push**:
+   Add the resolved files, commit, and push back to your fork. Your PR on the main repository will automatically update and be ready for review!
+
+---
+
 ## 🎨 Premium Styling Presets
+
 
 You can directly reuse our pre-configured global **Dark Glassmorphic utility classes** to instantly match the high-end retro-sci-fi aesthetic:
 
