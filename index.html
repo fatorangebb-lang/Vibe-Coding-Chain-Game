@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Station | Collaborative Open-Source Chain Game</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Core Stylesheet -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Interactive Particle Background -->
+  <canvas id="vibe-canvas"></canvas>
+  <div class="radial-glow"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="waves" class="logo-icon animate-pulse-glow"></i>
+          <span class="logo-text">Vibe Station</span>
+        </div>
+        <p class="tagline">GitHub Vibe Coding Chain</p>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-target="vibe-generator">
+          <i data-lucide="music"></i>
+          <span>Vibe Generator</span>
+        </button>
+        <button class="nav-item" data-target="chain-timeline">
+          <i data-lucide="milestone"></i>
+          <span>Chain Timeline</span>
+          <span class="badge" id="contributor-count">1</span>
+        </button>
+        <!-- Future contributors' tabs will be added here -->
+      </nav>
+
+      <div class="sidebar-footer glass-panel">
+        <div class="footer-info">
+          <span class="status-indicator"></span>
+          <span class="status-text">Station Online</span>
+        </div>
+        <a href="https://github.com" target="_blank" class="github-btn glass-button">
+          <i data-lucide="github"></i>
+          <span>Join Chain PR</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Active Workspace Panel -->
+    <main class="main-content">
+      <header class="top-bar glass-panel">
+        <div class="module-title-area">
+          <h1 id="active-module-title">Vibe Generator</h1>
+          <p id="active-module-desc" class="subtitle">Customize your procedural, relaxing background ambient soundscape</p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-badge glass-panel">
+            <span class="stat-label">Version</span>
+            <span class="stat-value">v0.1.0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Content Container -->
+      <section id="module-workspace" class="workspace-area">
+        <!-- Dynamic Modules will load here -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Entry Script -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

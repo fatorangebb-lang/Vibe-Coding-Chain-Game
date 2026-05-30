@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Chain Timeline Module Styles
+   ========================================================================== */
+
+.timeline-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  position: relative;
+  min-height: 100%;
+}
+
+.timeline-header-card {
+  padding: 24px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.timeline-header-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The Vertical Spine */
+.timeline-spine {
+  position: absolute;
+  left: 50%;
+  top: 180px;
+  bottom: 50px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+/* Timeline Container */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+}
+
+/* Individual Timeline Item Block */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  width: 100%;
+  position: relative;
+}
+
+/* Central Indicator Circle */
+.timeline-marker {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 3px solid var(--primary);
+  transform: translateX(-50%);
+  z-index: 2;
+  box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.15);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.timeline-item:hover .timeline-marker {
+  transform: translateX(-50%) scale(1.3);
+  box-shadow: 0 0 15px 8px var(--primary-glow);
+  background: var(--primary);
+}
+
+/* Left/Right alignments for timeline contents */
+.timeline-content-wrapper {
+  grid-column: 1; /* Default left */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.timeline-item:nth-child(even) .timeline-content-wrapper {
+  grid-column: 2; /* Alternate right */
+  justify-content: flex-start;
+}
+
+/* Dynamic Marker Alignment for alternating columns */
+.timeline-item:nth-child(odd) .timeline-marker {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.15);
+}
+
+.timeline-item:nth-child(even) .timeline-marker {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.15);
+}
+
+.timeline-item:nth-child(even):hover .timeline-marker {
+  box-shadow: 0 0 15px 8px var(--secondary-glow);
+  background: var(--secondary);
+}
+
+/* The actual Glassmorphic Contributor Card */
+.contributor-card {
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  border: 1px solid var(--border-glass);
+}
+
+.contributor-card::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* Triangle arrows pointing to the spine */
+.timeline-item:nth-child(odd) .contributor-card::before {
+  right: -8px;
+  border-width: 8px 0 8px 8px;
+  border-color: transparent transparent transparent var(--border-glass);
+}
+
+.timeline-item:nth-child(even) .contributor-card::before {
+  left: -8px;
+  border-width: 8px 8px 8px 0;
+  border-color: transparent var(--border-glass) transparent transparent;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.contributor-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contributor-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.timeline-item:nth-child(even) .contributor-avatar {
+  border-color: var(--secondary);
+}
+
+.contributor-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.contributor-date {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-round);
+  background: rgba(168, 85, 247, 0.2);
+  color: var(--primary);
+  border: 1px solid var(--border-glass-active);
+}
+
+.timeline-item:nth-child(even) .step-badge {
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--secondary);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.feature-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.vibe-quote {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--primary);
+  border-left: 2px solid var(--primary);
+  padding-left: 10px;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.timeline-item:nth-child(even) .vibe-quote {
+  color: var(--secondary);
+  border-left-color: var(--secondary);
+}
+
+.git-link {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.git-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* Responsive adjustment for Mobile/Tablet layout */
+@media (max-width: 768px) {
+  .timeline-spine {
+    left: 20px;
+  }
+  .timeline-marker {
+    left: 20px;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .timeline-content-wrapper {
+    grid-column: 1 !important;
+    justify-content: flex-start !important;
+    padding-left: 48px;
+  }
+  .contributor-card::before {
+    left: -8px !important;
+    right: auto !important;
+    border-width: 8px 8px 8px 0 !important;
+    border-color: transparent var(--border-glass) transparent transparent !important;
+  }
+}
